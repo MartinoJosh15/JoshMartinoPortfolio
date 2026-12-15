@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Type 1 Diabetes Prediction — Digital health | Josh Martino</title>
+  <meta name="description" content="An in-development digital health capstone on predicting adverse events from physiological time series and measuring prediction lead time.">
+  <link rel="canonical" href="https://martinojosh15.github.io/JoshMartinoPortfolio/projects/type-1-diabetes.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Type 1 Diabetes Prediction — Digital health | Josh Martino">
+  <meta property="og:description" content="An in-development digital health capstone on predicting adverse events from physiological time series and measuring prediction lead time.">
+  <meta property="og:url" content="https://martinojosh15.github.io/JoshMartinoPortfolio/projects/type-1-diabetes.html">
+  <meta name="twitter:card" content="summary">
+  <script src="../theme-init.js"></script>
+  <link rel="stylesheet" href="../styles-premium.css">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Type 1 Diabetes Prediction — Digital health",
+  "description": "An in-development digital health capstone on predicting adverse events from physiological time series and measuring prediction lead time.",
+  "url": "https://martinojosh15.github.io/JoshMartinoPortfolio/projects/type-1-diabetes.html",
+  "author": {
+    "@type": "Person",
+    "name": "Josh Martino"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap site-nav">
+      <a class="brand" href="../index.html" aria-label="Josh Martino, home"><span class="brand-mark" aria-hidden="true">JM<span>.</span></span><span>Josh Martino<span class="brand-sub">AI &amp; software engineer</span></span></a>
+      <div class="nav-controls"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.1A8.5 8.5 0 0 1 8.9 4a8.5 8.5 0 1 0 11.1 11.1Z"/></svg></button><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">+</span></button></div>
+      <nav id="primary-nav" aria-label="Primary navigation"><ul><li><a href="../projects.html" aria-current="page">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../activities.html">Experience</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a class="nav-resume" href="../assets/Josh_Martino_SWE_AI_Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a></li></ul></nav>
+    </div></header>
+  <main id="main"><div class="wrap">
+    <article>
+      <header class="case-hero">
+        <div class="panel case-hero-copy">
+          <p class="eyebrow">Digital health</p>
+          <h1>Type 1 Diabetes Prediction</h1>
+          <p class="lead">I’m developing a deep learning pipeline to study how early a model can flag an adverse event in physiological data from people with type 1 diabetes.</p>
+        </div>
+        <figure class="flow"><figcaption>Planned evaluation pipeline</figcaption><ol><li><strong>Input</strong><span>Physiological time series</span></li><li><strong>Preparation</strong><span>Clean signals and label events</span></li><li><strong>Comparison</strong><span>Baseline and deep learning models</span></li><li><strong>Evaluation</strong><span>Accuracy and warning time</span></li></ol></figure>
+      </header>
+      <div class="case-meta" aria-label="Project details"><div class="case-meta-item"><span class="meta-label">Project</span><strong>Digital health capstone</strong></div><div class="case-meta-item"><span class="meta-label">Status</span><strong>In development</strong></div><div class="case-meta-item"><span class="meta-label">Language</span><strong>Python</strong></div><div class="case-meta-item"><span class="meta-label">Input</span><strong>Time series</strong></div><div class="case-meta-item"><span class="meta-label">Focus</span><strong>Prediction lead time</strong></div></div>
+      <div class="case-layout">
+        <aside class="case-toc" aria-label="Case study contents"><strong>On this page</strong><ol><li><a href="#problem">Research question</a></li><li><a href="#design">System design</a></li><li><a href="#comparison">Model experiments</a></li><li><a href="#evaluation">Evaluation plan</a></li><li><a href="#status">Progress and next steps</a></li></ol></aside>
+        <div class="prose">
+          <section id="problem">
+            <p class="eyebrow">Research question</p><h2>How far ahead can the model predict an event?</h2>
+            <p>A prediction made just before an event and one made much earlier can both count as correct. I want to measure that time difference alongside accuracy so I can compare models on how much advance warning they provide.</p>
+          </section>
+          <section id="design">
+            <p class="eyebrow">System design</p><h2>Making the timeline explicit</h2>
+            <p>I’m defining how to clean physiological measurements, label event onset, and divide each series into observation windows. The model should see only the observations available at the time of prediction.</p><p>My planned pipeline keeps preprocessing, model training, and evaluation separate. That lets me change the model while holding the event definition and input windows fixed.</p>
+          </section>
+          <section id="comparison">
+            <p class="eyebrow">Model experiments</p><h2>Set a baseline before adding complexity</h2>
+            <p>I plan to compare a simple baseline with deep learning models using the same event labels and evaluation windows. I’ll check how the results change as I move the prediction window farther from the event.</p><p>Missing data and uneven recording intervals can make a window hard to interpret. I’m defining cleaning rules before running comparisons so that these choices are consistent across models.</p>
+          </section>
+          <section id="evaluation">
+            <p class="eyebrow">Evaluation plan</p><h2>Measure lead time alongside errors</h2>
+            <p>For each correctly predicted event, I plan to measure the time between the prediction and the labeled onset. I’ll also track missed events and false alarms to see what it costs to predict events earlier.</p>
+          </section>
+          <section id="status">
+            <p class="eyebrow">Progress and next steps</p><h2>The evaluation pipeline is in development</h2>
+            <p>My current work covers data preparation, labeling, and the baseline comparison. I don’t have validated performance results yet. A later phase would explore wearable data and an application interface.</p>
+          </section>
+          <section aria-labelledby="related-title"><h2 id="related-title">Related projects</h2><nav class="next-projects" aria-label="Related case studies"><a class="next-project" href="hgn-sense.html"><span>Computer vision</span><strong>HGN Sense</strong></a><a class="next-project" href="gpt2.html"><span>Deep learning</span><strong>GPT-2 Reimplementation</strong></a></nav></section>
+        </div>
+      </div>
+    </article>
+  </div></main>
+  <footer><div class="wrap footer-content"><a class="footer-brand" href="../index.html">Josh Martino<span class="accent-dot">.</span></a><p>AI &amp; software engineering<br><span>© 2026 Josh Martino</span></p><div class="footer-links"><a href="https://github.com/MartinoJosh15" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/joshua-martino-748078317/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:marti7jt@dukes.jmu.edu">Email ↗</a></div><a class="back-top" href="#main" aria-label="Back to top">↑</a></div></footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

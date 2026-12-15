@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research in Computer Vision and Autonomous Systems | Josh Martino</title>
+  <meta name="description" content="Josh Martino’s JMU research on HGN Sense model validation and JACart sensor integration, localization and anomaly analysis.">
+  <link rel="canonical" href="https://martinojosh15.github.io/JoshMartinoPortfolio/research.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research in Computer Vision and Autonomous Systems | Josh Martino">
+  <meta property="og:description" content="Josh Martino’s JMU research on HGN Sense model validation and JACart sensor integration, localization and anomaly analysis.">
+  <meta property="og:url" content="https://martinojosh15.github.io/JoshMartinoPortfolio/research.html">
+  <meta name="twitter:card" content="summary">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="styles-premium.css">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Research in Computer Vision and Autonomous Systems",
+  "description": "Josh Martino’s JMU research on HGN Sense model validation and JACart sensor integration, localization and anomaly analysis.",
+  "url": "https://martinojosh15.github.io/JoshMartinoPortfolio/research.html",
+  "author": {
+    "@type": "Person",
+    "name": "Josh Martino"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="wrap site-nav">
+      <a class="brand" href="index.html" aria-label="Josh Martino, home"><span class="brand-mark" aria-hidden="true">JM<span>.</span></span><span>Josh Martino<span class="brand-sub">AI &amp; software engineer</span></span></a>
+      <div class="nav-controls"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.1A8.5 8.5 0 0 1 8.9 4a8.5 8.5 0 1 0 11.1 11.1Z"/></svg></button><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">+</span></button></div>
+      <nav id="primary-nav" aria-label="Primary navigation"><ul><li><a href="projects.html">Work</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="activities.html">Experience</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a class="nav-resume" href="assets/Josh_Martino_SWE_AI_Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a></li></ul></nav>
+    </div></header>
+  <main id="main"><div class="wrap">
+    <header class="collection-intro">
+      <p class="eyebrow">Research at James Madison University</p>
+      <h1>Computer vision and autonomous systems</h1>
+      <p class="lead">I study how the quality and timing of sensor data affect a model’s output, from repeated eye recordings to a moving vehicle’s camera and LiDAR streams.</p>
+    </header>
+    <section aria-labelledby="vision" id="hgn">
+      <div class="section-heading"><div><p class="eyebrow">Computer vision · August 2026 – present</p><h2 id="vision">HGN Sense</h2></div><a class="text-link" href="projects/hgn-sense.html">Full case study</a></div>
+      <div class="research-grid">
+        <div>
+          <figure class="results-panel">
+          <figcaption>HGN Sense · Reported V7 results</figcaption>
+          <dl class="metrics">
+            <div><dt>Accuracy</dt><dd>91.64%</dd></div>
+            <div><dt>Sober false-alarm rate</dt><dd>2.55%</dd></div>
+            <div><dt>Recordings</dt><dd>539</dd></div>
+            <div><dt>Participants</dt><dd>55</dd></div>
+          </dl>
+        </figure>
+          <h3>Participant-grouped validation</h3>
+          <p>I evaluate computer vision models for horizontal gaze nystagmus. Grouping by participant keeps recordings from one person together during cross-validation. I compare iris features and recording quality against the calibrated V7 baseline.</p>
+          <p>The experiment campaign covered <strong>280 inner validation folds</strong>. The software passed <strong>41 automated tests</strong>.</p>
+        </div>
+        <div>
+          <figure class="results-panel aggregation">
+          <figcaption>Separate experiment · Classification accuracy</figcaption>
+          <div class="bar"><span>One recording</span><strong>87.68%</strong><i style="--score:87.68%"></i></div>
+          <div class="bar"><span>Three recordings</span><strong>93.10%</strong><i style="--score:93.10%"></i></div>
+          <div class="difference">+5.42 percentage points</div>
+        </figure>
+          <h3>Combining three recordings</h3>
+          <p>In a separate evaluation, I averaged the model’s decision margins across three recordings. Classification accuracy increased by 5.42 percentage points over that experiment’s single-recording baseline of 87.68%.</p>
+          <p>The V7 cohort results and the aggregation experiment use separate comparisons. The 91.64% V7 accuracy is reported independently.</p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="vehicle" id="jacart">
+      <div class="section-heading"><div><p class="eyebrow">Autonomous systems · June 2025 – present</p><h2 id="vehicle">JACart / CCI Scholars</h2></div><a class="text-link" href="projects/jacart.html">Full case study</a></div>
+      <div class="research-grid">
+        <div>
+          <figure class="results-panel">
+            <figcaption>LiDAR processing · Approximate rates</figcaption>
+            <div class="bar"><span>Initial rate</span><strong>1.2 Hz</strong><i style="--score:12%"></i></div>
+            <div class="bar"><span>Improved rate</span><strong>10 Hz</strong><i style="--score:100%"></i></div>
+          </figure>
+          <h3>Localization and sensor timing</h3>
+          <p>I increased the rate at which the cart processes LiDAR point clouds and helped move localization from NDT toward MOLA ICP. I checked timestamps, sensor transforms, and localization quality on the vehicle.</p>
+        </div>
+        <div>
+          <a class="research-art" href="assets/projects/jacart-architecture.svg"><img src="assets/projects/jacart-architecture.svg" alt="Open the full JACart architecture diagram showing ROS 2 sensor streams, localization, and anomaly analysis"></a>
+          <h3>Event-driven anomaly analysis</h3>
+          <p>I wrote Python services that collect telemetry, localization health, and camera context when an event triggers inference. I tested Mistral and multimodal Gemma with real vehicle data across two networked Linux computers.</p>
+        </div>
+      </div>
+    </section>
+  </div></main>
+  <footer><div class="wrap footer-content"><a class="footer-brand" href="index.html">Josh Martino<span class="accent-dot">.</span></a><p>AI &amp; software engineering<br><span>© 2026 Josh Martino</span></p><div class="footer-links"><a href="https://github.com/MartinoJosh15" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/joshua-martino-748078317/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:marti7jt@dukes.jmu.edu">Email ↗</a></div><a class="back-top" href="#main" aria-label="Back to top">↑</a></div></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

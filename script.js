@@ -59,26 +59,30 @@ themeButton?.addEventListener('click', () => {
   window.dispatchEvent(new Event('themechange'));
 });
 
-// The selected-work filters keep real case-study links available without JS.
-const workGrid = document.querySelector('.work-grid');
-document.querySelectorAll('[data-filter]').forEach(button => {
-  button.addEventListener('click', () => {
+// Keep every project accessible when JavaScript is disabled.
+const toolbar = document.querySelector('.work-toolbar');
+if (toolbar) {
+  const buttons = toolbar.querySelectorAll('[data-filter]');
+  const projects = document.querySelectorAll('[data-category]');
+  const groups = document.querySelectorAll('[data-project-group]');
+  toolbar.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => {
     const filter = button.dataset.filter;
     let count = 0;
-    document.querySelectorAll('[data-category]').forEach(card => {
-      card.hidden = filter !== 'all' && card.dataset.category !== filter;
-      if (!card.hidden) count++;
+    projects.forEach(project => {
+      project.hidden = filter !== 'all' && !project.dataset.category.split(' ').includes(filter);
+      if (!project.hidden) count++;
     });
-    document.querySelectorAll('[data-filter]').forEach(item => {
-      const selected = item === button;
-      item.classList.toggle('is-active', selected);
-      item.setAttribute('aria-pressed', String(selected));
+    groups.forEach(group => {
+      group.hidden = !group.querySelector('[data-category]:not([hidden])');
     });
-    if (workGrid) workGrid.dataset.activeFilter = filter;
-    const countLabel = document.querySelector('.work-count');
-    if (countLabel) countLabel.textContent = `${count} selected project${count === 1 ? '' : 's'}`;
-  });
-});
+    buttons.forEach(item => {
+      item.classList.toggle('is-active', item === button);
+      item.setAttribute('aria-pressed', String(item === button));
+    });
+    toolbar.querySelector('.work-count').textContent = `${count} project${count === 1 ? '' : 's'}`;
+  }));
+}
 
 const stageDescriptions = [
   'Token and positional embeddings turn a sequence into a representation the model can learn from.',
