@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DayLy — Full-stack development | Josh Martino</title>
+  <meta name="description" content="How Josh Martino built and deployed DayLy, a React and Supabase planner with recurring tasks, calendar views, and Kanban boards.">
+  <link rel="canonical" href="https://martinojosh15.github.io/JoshMartinoPortfolio/projects/dayly.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DayLy — Full-stack development | Josh Martino">
+  <meta property="og:description" content="How Josh Martino built and deployed DayLy, a React and Supabase planner with recurring tasks, calendar views, and Kanban boards.">
+  <meta property="og:url" content="https://martinojosh15.github.io/JoshMartinoPortfolio/projects/dayly.html">
+  <meta name="twitter:card" content="summary">
+  <script src="../theme-init.js"></script>
+  <link rel="stylesheet" href="../styles-premium.css">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "DayLy — Full-stack development",
+  "description": "How Josh Martino built and deployed DayLy, a React and Supabase planner with recurring tasks, calendar views, and Kanban boards.",
+  "url": "https://martinojosh15.github.io/JoshMartinoPortfolio/projects/dayly.html",
+  "author": {
+    "@type": "Person",
+    "name": "Josh Martino"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="wrap site-nav">
+      <a class="brand" href="../index.html" aria-label="Josh Martino, home"><span class="brand-mark" aria-hidden="true">JM<span>.</span></span><span>Josh Martino<span class="brand-sub">AI &amp; software engineer</span></span></a>
+      <div class="nav-controls"><button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.1A8.5 8.5 0 0 1 8.9 4a8.5 8.5 0 1 0 11.1 11.1Z"/></svg></button><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">+</span></button></div>
+      <nav id="primary-nav" aria-label="Primary navigation"><ul><li><a href="../projects.html" aria-current="page">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../activities.html">Experience</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a class="nav-resume" href="../assets/Josh_Martino_SWE_AI_Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a></li></ul></nav>
+    </div></header>
+  <main id="main"><div class="wrap">
+    <article>
+      <header class="case-hero">
+        <div class="panel case-hero-copy">
+          <p class="eyebrow">Full-stack development</p>
+          <h1>DayLy</h1>
+          <p class="lead">I built and deployed a planner that lets me organize tasks by priority on a Kanban board and see where they fit on a calendar.</p>
+        </div>
+        <figure class="flow"><figcaption>DayLy architecture</figcaption><ol><li><strong>Views</strong><span>Calendar and Kanban</span></li><li><strong>Task editor</strong><span>Priority, date and recurrence</span></li><li><strong>Access</strong><span>Authenticated user session</span></li><li><strong>Storage</strong><span>Supabase task records</span></li></ol></figure>
+      </header>
+      <div class="case-meta" aria-label="Project details"><div class="case-meta-item"><span class="meta-label">Role</span><strong>Full-stack developer</strong></div><div class="case-meta-item"><span class="meta-label">Type</span><strong>Personal project</strong></div><div class="case-meta-item"><span class="meta-label">Status</span><strong>Deployed</strong></div><div class="case-meta-item"><span class="meta-label">Frontend</span><strong>React · FullCalendar</strong></div><div class="case-meta-item"><span class="meta-label">Tools</span><strong>Supabase · Python</strong></div></div>
+      <div class="case-layout">
+        <aside class="case-toc" aria-label="Case study contents"><strong>On this page</strong><ol><li><a href="#problem">Problem</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#recurrence">Recurring events</a></li><li><a href="#results">Deployment and feedback</a></li><li><a href="#next">Next steps</a></li></ol></aside>
+        <div class="prose">
+          <section id="problem">
+            <p class="eyebrow">Problem</p><h2>One task, two ways to plan</h2>
+            <p>A calendar answers “When do I have time?” A board answers “What should I do next?” I wanted to switch between those questions without entering the same task twice.</p><p>I built month and week views, a Kanban board, and filters for category and priority. Tasks can occupy a specific time slot or the whole day.</p>
+          </section>
+          <section id="architecture">
+            <p class="eyebrow">Architecture</p><h2>From the editor to a saved task</h2>
+            <p>I built reusable React components for creating tasks and inspecting their details. FullCalendar displays scheduled work, and the board organizes tasks by workflow. Both views use persistent task data in Supabase.</p><p>I connected sign-in and access controls to the database so that authorization applies to the saved data as well as the interface.</p>
+          </section>
+          <section id="recurrence">
+            <p class="eyebrow">Recurring events</p><h2>Representing a schedule that repeats</h2>
+            <p>A weekly meeting has one schedule and many occurrences. I used recurrence rules (RRULE) to describe the pattern. The calendar can then show the relevant occurrences for the week or month a person is viewing.</p><p>The challenging part is keeping the schedule understandable when a user switches views, filters by priority, or mixes all-day tasks with timed events.</p>
+          </section>
+          <section id="results">
+            <p class="eyebrow">Deployment and feedback</p><h2>How I refined the deployed app</h2>
+            <p>I deployed DayLy, benchmarked application performance, and used feedback to refine the task editor and the way the interface reads and saves changes.</p>
+          </section>
+          <section id="next">
+            <p class="eyebrow">Next steps</p><h2>Measuring the busiest weeks</h2>
+            <p>For a follow-up benchmark, I would compare calendar rendering and save times across schedules with different numbers of recurring tasks. That would help separate delays in the interface from delays in fetching data.</p>
+          </section>
+          <section aria-labelledby="related-title"><h2 id="related-title">Related projects</h2><nav class="next-projects" aria-label="Related case studies"><a class="next-project" href="sentinelnet.html"><span>Cloud engineering</span><strong>SentinelNet</strong></a><a class="next-project" href="gpt2.html"><span>Deep learning</span><strong>GPT-2 Reimplementation</strong></a></nav></section>
+        </div>
+      </div>
+    </article>
+  </div></main>
+  <footer><div class="wrap footer-content"><a class="footer-brand" href="../index.html">Josh Martino<span class="accent-dot">.</span></a><p>AI &amp; software engineering<br><span>© 2026 Josh Martino</span></p><div class="footer-links"><a href="https://github.com/MartinoJosh15" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/joshua-martino-748078317/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:marti7jt@dukes.jmu.edu">Email ↗</a></div><a class="back-top" href="#main" aria-label="Back to top">↑</a></div></footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>
